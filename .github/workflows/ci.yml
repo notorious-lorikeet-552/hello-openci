@@ -1,0 +1,17 @@
+name: CI
+on: [push]
+jobs:
+  test:
+    runs-on: openci-2vcpu
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version && node -e "require('assert').equal(1+1,2)"
+  lint:
+    runs-on: openci-2vcpu
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "lint ok"
+  broken:
+    runs-on: openci-2vcpu
+    steps:
+      - run: echo "this one fails on purpose" && exit 1
